@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -33,6 +34,10 @@ public class AdaugaButoi extends AppCompatActivity {
         Butoi butoi = new Butoi();
         butoi.setCapacitate(Integer.parseInt(et.getText().toString()));
         butoi.setEtans(cb.isChecked());
+
+        ButoiBD db = ButoiBD.getInstance(getApplicationContext());
+        long id = db.getButoiDAO().insertButoi(butoi);
+        Toast.makeText(getApplicationContext(), "Salvat in BD cu id " + id, Toast.LENGTH_SHORT).show();
 
         Intent it = new Intent();
         it.putExtra("butoi",butoi);

@@ -3,8 +3,13 @@ package com.example.seminarul_4;
 import android.os.Parcel;
 import android.os.Parcelable;
 
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
+
+@Entity(tableName = "butoaie")
 public class Butoi implements Parcelable {
 
+    @PrimaryKey(autoGenerate = true)
     private int id;
     private int capacitate;
     private String tip;
